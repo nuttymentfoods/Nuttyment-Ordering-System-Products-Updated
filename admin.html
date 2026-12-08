@@ -482,7 +482,7 @@ function renderOrders() {
       <td><span class="order-id">${esc(o.order_number)}</span>
         <span class="subline">${esc(o.created_at)}</span></td>
       <td><span class="customer">${esc(o.customer_name)}</span>
-        <span class="subline">${esc(o.phone)}</span>
+        <a href="https://wa.me/${esc(o.phone).replace(/\D/g,'')}" target="_blank" rel="noopener" class="subline" style="color:#0C6E39;font-weight:700;text-decoration:none">💬 ${esc(o.phone)}</a>
         <span class="subline">${esc(o.email)}</span></td>
       <td>${(o.items || []).map(i =>
         `${esc(i.quantity)} × ${esc(i.product_name)}`
@@ -553,7 +553,7 @@ function viewOrder(id) {
   $("modalBody").innerHTML = `
     <div class="detail-grid">
       <div class="detail"><small>Customer</small><strong>${esc(o.customer_name)}</strong>
-        <p>${esc(o.phone)}<br>${esc(o.email)}</p></div>
+        <p><a href="https://wa.me/${esc(o.phone).replace(/\D/g,'')}" target="_blank" rel="noopener" style="color:#0C6E39;font-weight:700;text-decoration:none">💬 Chat on WhatsApp (${esc(o.phone)})</a><br>${esc(o.email)}</p></div>
       <div class="detail"><small>Order total</small><strong>${money(o.total_paise)}</strong>
         <p>${esc(o.payment_method)} · ${esc(o.payment_status)}</p></div>
       <div class="detail"><small>Delivery address</small>

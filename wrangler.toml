@@ -13,3 +13,9 @@ STORE_NAME = "Nuttyment Foods"
 STORE_EMAIL = "nuttymentfoods@gmail.com"
 STORE_PHONE = "+919921214272"
 STORE_CURRENCY = "INR"
+META_VERIFY_TOKEN = "nuttyment_meta_secret_2026"
+
+# For live WhatsApp & Instagram automation, add these secrets in Cloudflare Pages Dashboard:
+# WHATSAPP_PHONE_NUMBER_ID = "<Your-Phone-Number-ID-From-Meta>"
+# META_ACCESS_TOKEN = "<Your-Meta-Permanent-System-User-Token>"
+
