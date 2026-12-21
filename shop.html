@@ -163,87 +163,6 @@
       color: #fff;
     }
 
-    .fk-section {
-      margin-top: 42px;
-      background: #fff;
-      border: 1px solid #d9e6ff;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 10px 30px #0053310a;
-    }
-
-    .fk-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .fk-head h2 {
-      margin: 4px 0 0;
-      font-family: Georgia, serif;
-      font-size: 26px;
-    }
-
-    .fk-badge {
-      background: #2874f0;
-      color: #ffe500;
-      font-size: 12px;
-      font-weight: 900;
-      padding: 7px 14px;
-      border-radius: 30px;
-      letter-spacing: .04em;
-    }
-
-    .fk-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    .fk-card {
-      border: 1px solid #e6ecf7;
-      border-radius: 14px;
-      padding: 14px;
-      background: #fafcff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .fk-card h3 {
-      margin: 0 0 4px;
-      font-size: 15px;
-      color: var(--g);
-    }
-
-    .fk-card p {
-      margin: 0;
-      font-size: 12px;
-      color: #66736b;
-    }
-
-    .fk-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .fk-add-btn {
-      width: 100%;
-      padding: 10px 14px;
-      background: var(--g);
-      color: #fff;
-      font-size: 13px;
-    }
-
-    .fk-actions .fk-btn {
-      margin-top: 0;
-    }
-
     .bar {
       display: flex;
       justify-content: space-between;
@@ -417,17 +336,6 @@
     <p>Loading products...</p>
   </section>
 
-  <section class="fk-section" id="flipkartSection">
-    <div class="fk-head">
-      <div>
-        <p class="eyebrow">Official Marketplace Store</p>
-        <h2>Now Available on Flipkart</h2>
-      </div>
-      <span class="fk-badge">Shop Combos &amp; Single Jars on Flipkart</span>
-    </div>
-    <div class="fk-grid" id="flipkartCatalog"></div>
-  </section>
-
   <section id="cartArea">
 
     <div class="bar">
@@ -521,10 +429,10 @@
           Place order
         </button>
 
-        <a href="https://wa.me/919921214272?text=Hi%20Nuttyment!%20I%20want%20to%20order%20makhana"
+        <a href="https://wa.me/919059097497?text=Hi%20Nuttyment!%20I%20want%20to%20order%20makhana"
           target="_blank" rel="noopener"
           style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;background:#25D366;color:#fff;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px">
-          💬 Or Order Directly via WhatsApp (+91 99212 14272)
+          💬 Or Order Directly via WhatsApp (+91 90590 97497)
         </a>
 
         <p class="muted" style="margin-top:12px">
@@ -562,115 +470,50 @@
 
   const FLIPKART_PRODUCTS = [
     {
+      matchAll: ["chees", "salt"],
+      url: "https://www.flipkart.com/nuttyment-foods-pvt-ltd-cheese-salt-pepper-combo-makhana-roasted-olive-oil/p/itm61320dbbeff1f?pid=SNSHTGXGTENETMRG&lid=LSTSNSHTGXGTENETMRGGDYAVZ"
+    },
+    {
+      matchAll: ["peri", "pudina"],
+      url: "https://www.flipkart.com/nuttyment-foods-pvt-ltd-peri-pudina-combo-makhana-roasted-olive-oil/p/itma2b59fcc5b330?pid=SNSHTGX5EMGVQKVJ&lid=LSTSNSHTGX5EMGVQKVJVV8F3O"
+    },
+    {
       matchIds: ["gift-hamper-1f6e882b"],
-      matchName: "hamper",
-      cartAdd: ["gift-hamper-1f6e882b"],
-      fallbackCartAdd: ["cheese-jar", "peri-jar", "pudina-jar", "salt-jar"],
-      title: "All 4 Flavours Combo",
-      subtitle: "Peri Peri, Cheese, Pudina & Salt & Pepper (Roasted in Olive Oil)",
+      matchAny: ["hamper", "all 4", "4 flavour", "4 flavor"],
       url: "https://www.flipkart.com/nuttyment-foods-pvt-ltd-makhana-combo-roasted-olive-oil/p/itm57a6b90c35576?pid=SNSHUFSEFRH7CD4U&lid=LSTSNSHUFSEFRH7CD4UA9MU6M"
     },
     {
       matchIds: ["pudina-jar"],
-      matchName: "pudina",
-      cartAdd: ["pudina-jar"],
-      title: "Pudina Makhana",
-      subtitle: "Refreshing Pudina Flavour · Roasted in Olive Oil",
+      matchAny: ["pudina"],
       url: "https://www.flipkart.com/nuttyment-foods-pvt-ltd-pudina-makhana-roasted-olive-oil/p/itm1afbb86dcdde7?pid=SNSHTGW8C3QAFEGB&lid=LSTSNSHTGW8C3QAFEGB691CKJ"
     },
     {
       matchIds: ["salt-jar"],
-      matchName: "salt",
-      cartAdd: ["salt-jar"],
-      title: "Salt & Pepper Makhana",
-      subtitle: "Classic Salt & Pepper · Roasted in Olive Oil",
+      matchAny: ["salt"],
       url: "https://www.flipkart.com/nuttyment-foods-pvt-ltd-salt-pepper-makhana-roasted-olive-oil/p/itm6d4e4636a527b?pid=SNSHTGS4RAK3HNM4&lid=LSTSNSHTGS4RAK3HNM4VC64MQ"
     },
     {
       matchIds: ["cheese-jar"],
-      matchName: "chees",
-      cartAdd: ["cheese-jar"],
-      title: "Cheese Makhana",
-      subtitle: "Rich Cheesy Flavour · Roasted in Olive Oil",
+      matchAny: ["chees"],
       url: "https://www.flipkart.com/nuttyment-foods-pvt-ltd-cheese-makhana-roasted-olive-oil/p/itm9fd5a9c6ce454?pid=SNSHTGUH9YJHQZD7&lid=LSTSNSHTGUH9YJHQZD7TIQFKW"
     },
     {
       matchIds: ["peri-jar"],
-      matchName: "peri",
-      cartAdd: ["peri-jar"],
-      title: "Peri-Peri Makhana",
-      subtitle: "Bold & Tangy Peri-Peri · Roasted in Olive Oil",
+      matchAny: ["peri"],
       url: "https://www.flipkart.com/nuttyment-foods-pvt-ltd-peri-makhana-roasted-olive-oil/p/itm2c62133e84214?pid=SNSHTGUUAK4DJAFN&lid=LSTSNSHTGUUAK4DJAFNDV2TSH"
-    },
-    {
-      matchIds: [],
-      cartAdd: ["cheese-jar", "salt-jar"],
-      title: "Cheese & Salt-Pepper Combo",
-      subtitle: "Pack of 2 · Cheesy + Salt & Pepper Makhana",
-      url: "https://www.flipkart.com/nuttyment-foods-pvt-ltd-cheese-salt-pepper-combo-makhana-roasted-olive-oil/p/itm61320dbbeff1f?pid=SNSHTGXGTENETMRG&lid=LSTSNSHTGXGTENETMRGGDYAVZ"
-    },
-    {
-      matchIds: [],
-      cartAdd: ["peri-jar", "pudina-jar"],
-      title: "Peri-Peri & Pudina Combo",
-      subtitle: "Pack of 2 · Peri-Peri + Pudina Makhana",
-      url: "https://www.flipkart.com/nuttyment-foods-pvt-ltd-peri-pudina-combo-makhana-roasted-olive-oil/p/itma2b59fcc5b330?pid=SNSHTGX5EMGVQKVJ&lid=LSTSNSHTGX5EMGVQKVJVV8F3O"
     }
   ];
 
   function getFlipkartUrl(product) {
     const id = String(product?.id || "").toLowerCase();
     const name = String(product?.name || "").toLowerCase();
-    const match = FLIPKART_PRODUCTS.find(item =>
-      item.matchIds.includes(id) || (item.matchName && name.includes(item.matchName))
-    );
+    const match = FLIPKART_PRODUCTS.find(item => {
+      if (item.matchIds && item.matchIds.includes(id)) return true;
+      if (item.matchAll && item.matchAll.every(k => name.includes(k) || id.includes(k))) return true;
+      if (item.matchAny && item.matchAny.some(k => name.includes(k) || id.includes(k))) return true;
+      return false;
+    });
     return match ? match.url : "";
-  }
-
-  function addFlipkartPack(index) {
-    const item = FLIPKART_PRODUCTS[index];
-    if (!item) return;
-
-    const primaryIds = (item.cartAdd || []).filter(id =>
-      products.some(p => String(p.id) === String(id))
-    );
-    const idsToAdd = primaryIds.length
-      ? primaryIds
-      : (item.fallbackCartAdd || []).filter(id =>
-          products.some(p => String(p.id) === String(id))
-        );
-
-    if (!idsToAdd.length) {
-      msg("Products are still loading. Please try again in a moment.");
-      return;
-    }
-
-    for (const id of idsToAdd) {
-      cart[id] = (cart[id] || 0) + 1;
-    }
-    persist();
-    msg(`${item.title} added to your cart.`, true);
-  }
-
-  function renderFlipkartCatalog() {
-    const el = document.getElementById("flipkartCatalog");
-    if (!el) return;
-    el.innerHTML = FLIPKART_PRODUCTS.map((item, index) => `
-      <div class="fk-card">
-        <div>
-          <h3>${item.title}</h3>
-          <p>${item.subtitle}</p>
-        </div>
-        <div class="fk-actions">
-          <button type="button" class="btn fk-add-btn" onclick="addFlipkartPack(${index})">
-            Add to Cart
-          </button>
-          <a class="fk-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">
-            Buy on Flipkart ↗
-          </a>
-        </div>
-      </div>
-    `).join("");
   }
 
   // Read JSON safely and report useful errors instead of a blank JSON error.
@@ -826,7 +669,6 @@
   }
 
   async function init() {
-    renderFlipkartCatalog();
     const productArea = document.getElementById("products");
 
     try {
