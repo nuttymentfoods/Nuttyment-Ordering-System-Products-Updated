@@ -4,8 +4,8 @@ pages_build_output_dir = "."
 
 [[d1_databases]]
 binding = "DB"
-database_name = "nuttyment-orders"
-database_id = "366f9872-f5e4-410a-bad4-937166d6ee70"
+database_name = "nuttyment-ordering-system-products-updated"
+database_id = "cdf4b30b-4cc6-4050-8ba1-114703e72c23"
 migrations_dir = "migrations"
 
 [vars]
