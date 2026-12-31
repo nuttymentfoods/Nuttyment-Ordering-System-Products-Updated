@@ -1,0 +1,49 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /admin.html
+Disallow: /api/admin/
+Disallow: /api/webhook/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin.html
+Disallow: /api/admin/
+Disallow: /api/webhook/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+Disallow: /api/admin/
+Disallow: /api/webhook/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin.html
+Disallow: /api/admin/
+Disallow: /api/webhook/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin.html
+Disallow: /api/admin/
+Disallow: /api/webhook/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin.html
+Disallow: /api/admin/
+Disallow: /api/webhook/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin.html
+Disallow: /api/admin/
+Disallow: /api/webhook/
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /api/admin/
+Disallow: /api/webhook/
+
+Sitemap: https://www.nuttyment.com/sitemap.xml

@@ -1,0 +1,21 @@
+name = "nuttyment-orders-api"
+compatibility_date = "2026-11-04"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nuttyment-orders"
+database_id = "366f9872-f5e4-410a-bad4-937166d6ee70"
+migrations_dir = "migrations"
+
+[vars]
+STORE_NAME = "Nuttyment Foods"
+STORE_EMAIL = "nuttymentfoods@gmail.com"
+STORE_PHONE = "+919059097497"
+STORE_CURRENCY = "INR"
+META_VERIFY_TOKEN = "nuttyment_meta_secret_2026"
+
+# For live WhatsApp & Instagram automation, add these secrets in Cloudflare Pages Dashboard:
+# WHATSAPP_PHONE_NUMBER_ID = "<Your-Phone-Number-ID-From-Meta>"
+# META_ACCESS_TOKEN = "<Your-Meta-Permanent-System-User-Token>"
+
