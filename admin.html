@@ -637,6 +637,17 @@ $("modalBackdrop").onclick = event => {
   }
 };
 
+async function setPosition(id, value) {
+  try {
+    await api("admin/products/position", { method: "PATCH", body: JSON.stringify({ id, position: Number(value) }) });
+    const product = products.find(p => p.id === id);
+    if (product) product.sort_order = Number(value);
+    products.sort((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name));
+    renderProducts();
+    notify("Position saved");
+  } catch (error) { notify(error.message); }
+}
+
 function renderProducts() {
   const query = $("productSearch").value.trim().toLowerCase();
   const filter = $("productFilter").value;
@@ -652,7 +663,8 @@ function renderProducts() {
       <td><div class="product-cell">
         ${p.image ? `<img class="product-img" src="${esc(p.image)}" alt="">` : ""}
         <div><div class="product-name">${esc(p.name)}</div>
-        <span class="subline">${esc(p.description || "")}</span></div>
+        <span class="subline">${esc(p.description || "")}</span>
+        <label class="subline">Position <input type="number" min="1" max="999" style="width:80px" value="${p.sort_order ?? 100}" onchange="setPosition('${esc(p.id)}', this.value)"></label></div>
       </div></td>
       <td>${esc(p.pack_type)}</td>
       <td><b>${money(p.price_paise)}</b></td>
